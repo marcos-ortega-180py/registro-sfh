@@ -1,0 +1,62 @@
+[project]
+name = "registro-sfh"
+version = "0.1.0"
+description = "Registro de casos A Salvo del Peligro (Safe From Harm) de la Asociación de Scouts del Paraguay"
+readme = "README.md"
+requires-python = ">=3.12"
+# La capa de dominio y la de aplicación no dependen de ninguna librería externa.
+# Django, psycopg y la librería de inicio de sesión con Microsoft se agregan en el paso 2.
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "import-linter>=2.1",
+]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # el código está en español y usa tildes
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+# Reglas de arquitectura limpia: se verifican con `lint-imports` en cada PR.
+[tool.importlinter]
+root_package = "sfh"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Las capas solo dependen hacia adentro"
+type = "layers"
+layers = [
+    "sfh.interfaces",
+    "sfh.infrastructure",
+    "sfh.application",
+    "sfh.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "El dominio y la aplicación no conocen frameworks"
+type = "forbidden"
+source_modules = ["sfh.domain", "sfh.application"]
+forbidden_modules = ["django", "psycopg", "msal", "requests"]
+

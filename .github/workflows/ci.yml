@@ -1,0 +1,26 @@
+name: Integración continua
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: uv sync
+      - name: Estilo y reglas de seguridad
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Contratos de arquitectura limpia
+        run: uv run lint-imports
+      - name: Pruebas
+        run: uv run pytest
