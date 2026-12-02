@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+.coverage
+htmlcov/
+dist/
+build/
+# Nunca subir datos reales ni archivos cargados
+media/
+archivos/
+*.sqlite3
+*.dump
+*.sql.gz
